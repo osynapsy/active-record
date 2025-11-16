@@ -1,0 +1,25 @@
+{
+    "name": "osynapsy/active-record",
+    "version": "1.0",
+    "homepage": "http://www.osynapsy.net/active-record",
+    "type": "library",
+    "description": "Osynapsy active record implementation",
+    "keywords": ["Osynapsy", "Active record"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Pietro Celeste",
+            "email": "p.celeste@osynapsy.net",
+            "homepage": "https://github.com/osynapsy/active-record/wiki"
+        }
+    ],
+    "require": {
+        "php" : ">=8.0.0",                
+        "osynapsy/database": "@stable"
+    },
+    "autoload" : {
+        "psr-4": {
+            "Osynapsy\\ActiveRecord\\": "src/"
+        }
+    }
+}
