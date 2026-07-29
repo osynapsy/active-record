@@ -11,6 +11,7 @@
 namespace Osynapsy\ActiveRecord;
 
 use Osynapsy\Database\Driver\DboInterface;
+use Osynapsy\Sql\Expression;
 
 /**
  * Active record pattern implementation
@@ -178,6 +179,10 @@ abstract class ActiveRecord implements ActiveRecordInterface
         $values = is_array($value) ? $value : [$fieldName => $value];
         $parameters = $conditions = [];
         foreach ($values as $field => $value) {
+            if ($value instanceof Expression) {
+                $conditions[] = sprintf("%s %s %s", !is_int($field) ? $field : $fieldName, $value->getOperator(), strval($value));
+                continue;
+            }
             if (is_array($value)) {
                 $conditions[] = sprintf("%s IN ('%s')", implode("','", array_clean($value)));
                 continue;
