@@ -184,7 +184,7 @@ abstract class ActiveRecord implements ActiveRecordInterface
                 continue;
             }
             if (is_array($value)) {
-                $conditions[] = sprintf("%s IN ('%s')", implode("','", array_clean($value)));
+                $conditions[] = sprintf("%s IN ('%s')", $field, implode("','", array_filter($value)));
                 continue;
             }
             $parameterId = "p{$idx}";
