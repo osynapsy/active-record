@@ -344,9 +344,12 @@ abstract class ActiveRecord implements ActiveRecordInterface
             $this->setValues($values);
         }
         $this->beforeSave();
+        //Mi salvo il valori in una variabile locale in modo che se effettuo l'insert
+        //sopravvivono al reset() che si verifica con il ricaricamento dell'active record.
+        $extendRecord = $this->extendRecord;
         $id = empty($this->originalRecord)? $this->insert() : $this->update();
-        if (!empty($this->extensions) && !empty($this->extendRecord)) {
-            $this->saveRecordExtensions();
+        if (!empty($this->extensions) && !empty($extendRecord)) {
+            $this->saveRecordExtensions($extendRecord);
         }
         $this->afterSave();
         return $id;
@@ -391,9 +394,8 @@ abstract class ActiveRecord implements ActiveRecordInterface
      *
      * @return void
      */
-    private function saveRecordExtensions()
+    private function saveRecordExtensions(array $extendedValues)
     {
-        $extendedValues = $this->extendRecord;
         foreach ($this->extensions as $extension) {
             $RecordExt   = $extension[0];
             $foreignKeys = $extension[1];
@@ -521,6 +523,7 @@ abstract class ActiveRecord implements ActiveRecordInterface
         $this->activeRecord = [];
         $this->originalRecord = [];
         $this->searchCondition = [];
+        $this->extendRecord = [];
         return $this;
     }
 
